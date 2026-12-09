@@ -31,7 +31,7 @@ Apple Silicon Macs, `linux/amd64` builds. In short:
 
 | Who | What | When |
 | --- | --- | --- |
-| **Your tenancy administrator** | The IAM policies for your compartment (and the compartment itself, if you do not create it). Send them [Setup for the administrator](iam-policies.md#setup-for-the-administrator). | Once, before step 9 |
+| **Your tenancy administrator** | The IAM policies for your compartment (and the compartment itself, if you do not create it). Send them [Setup for the administrator](iam-policies.md#setup-for-the-administrator). | Once, before step 7 |
 | **You** | An OCI user in an active tenancy, with access to the OCI Console and able to create an API signing key and an auth token for yourself. | Before step 4 |
 | **You** | A Windows workstation where you can install software. Docker Desktop and Podman need WSL2 or Hyper-V, which may need administrator rights and a restart. | Now |
 
@@ -327,7 +327,7 @@ Run the setup check from the tool home, with the environment active:
 ```
 
 Expected: every line says `PASS`, and the last line is
-`Result: all 4 checks passed.`
+`Result: all 5 checks passed.`
 
 ## 8. Fix what fails
 
@@ -336,6 +336,7 @@ Expected: every line says `PASS`, and the last line is
 | Tenancy file (.env) | A setting is missing or still contains `replace-with-…`: complete `.env` (step 5). |
 | Docker build environment | Start Docker Desktop (Linux containers) or the Podman machine (step 1). |
 | OCI CLI and region | Repeat step 4. If it says the region was not found, check `OCI_REGION` in `.env` and that your tenancy is subscribed to that region. |
+| OCI access | The line under it names what is missing. `Compartment not found`: check `OCI_COMPARTMENT_NAME` in `.env`. `Missing operator permissions`: run `./scripts/check_oci_access.ps1` to see each statement, then send them and [Setup for the administrator](iam-policies.md#setup-for-the-administrator) to your administrator. `Unable to check`: a network or OCI CLI error; repeat the check. The runtime permissions of Hosted Applications are not checked here: the first release reports them. |
 | Skills installed | Repeat step 6, then start a new Codex session. |
 | A message about Python and PyYAML | The environment is not active: run `conda activate oci-agent-shipyard`. |
 

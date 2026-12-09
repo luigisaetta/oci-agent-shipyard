@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+* 2026-12-09: Add a read-only OCI access check (Spec 031):
+  `scripts/check_oci_access.sh` and its PowerShell twin resolve the
+  compartment and send one list request for the OCIR repositories, the
+  Hosted Applications and the work requests, naming the IAM statement of
+  each request that is not authorized. The setup check runs it as its new
+  **OCI access** line, so it now counts five checks.
+
 * 2026-12-09: Add a [prerequisites](docs/prerequisites.md) page: what the
   tenancy administrator provides, what the user prepares, the workstation
   and network requirements, the Docker Desktop licence, `linux/amd64`

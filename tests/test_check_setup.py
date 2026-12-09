@@ -1,6 +1,6 @@
 """
 Author: L. Saetta
-Date last modified: 2026-10-04
+Date last modified: 2026-12-09
 License: MIT
 Description: Offline tests for the read-only setup check orchestrator.
 """
@@ -120,28 +120,31 @@ def run_check(
 
 
 def test_every_check_passes(setup_env: dict[str, str], tmp_path: Path) -> None:
-    """All four base checks pass and no tenancy value is printed."""
+    """All five base checks pass and no tenancy value is printed."""
     result = run_check(
         setup_env, "--skills-target", setup_env["SKILLS_TARGET"], cwd=tmp_path
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert result.stdout.count("[PASS]") == 4
-    assert "Result: all 4 checks passed." in result.stdout
+    assert result.stdout.count("[PASS]") == 5
+    assert "[PASS] OCI access" in result.stdout
+    assert "Result: all 5 checks passed." in result.stdout
     assert all(value not in result.stdout for value in TENANCY.values())
 
 
 def test_failure_does_not_stop_later_checks(
     setup_env: dict[str, str], tmp_path: Path
 ) -> None:
-    """A failing OCI CLI is reported, and the skills check still runs."""
+    """A failing OCI CLI fails both OCI checks; the skills check still runs."""
     setup_env["FAKE_OCI_FAIL"] = "1"
     result = run_check(
         setup_env, "--skills-target", setup_env["SKILLS_TARGET"], cwd=tmp_path
     )
     assert result.returncode == 1
     assert "[FAIL] OCI CLI and region" in result.stdout
+    assert "[FAIL] OCI access" in result.stdout
+    assert "Missing operator permissions: Compartment." in result.stdout
     assert "[PASS] Skills installed" in result.stdout
-    assert "Result: 1 of 4 checks failed." in result.stdout
+    assert "Result: 2 of 5 checks failed." in result.stdout
 
 
 def test_missing_skills_target_fails_without_creating_it(
@@ -175,7 +178,7 @@ def test_manifest_with_absent_repository_passes(
     assert result.returncode == 0, result.stdout + result.stderr
     assert "[PASS] Agent manifest" in result.stdout
     assert "not created yet" in result.stdout
-    assert "Result: all 6 checks passed." in result.stdout
+    assert "Result: all 7 checks passed." in result.stdout
 
 
 @pytest.mark.parametrize("arguments", [["--unknown"], ["--manifest"], ["extra"]])

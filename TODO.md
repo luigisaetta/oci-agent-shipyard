@@ -148,6 +148,11 @@ profile locally. It extends the design of `hello_world`, which already has
 
 ## 10. IAM pre-flight check (advisory)
 
+**Partly done (2026-12-09).** [Spec 031](specs/031-oci-access-check.md) adds
+read-only probes of the operator permissions to the setup check, without
+reading policy text. Still open: the findings in the deploy plan, and the
+live confirmation with an operator that lacks a statement.
+
 A read-only `scripts/check_iam_prereqs.sh` (and PowerShell twin) whose
 findings appear in the deploy plan. It never creates policies.
 

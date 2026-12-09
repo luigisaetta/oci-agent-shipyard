@@ -106,6 +106,8 @@ printf '%s\n' 'OCI agent setup check'
 run_check 'Tenancy file (.env)' "$python" "$script_directory/new_agent.py" check-env
 run_check 'Docker build environment' bash "$script_directory/check_build_env.sh"
 run_check 'OCI CLI and region' bash "$script_directory/resolve_ocir_registry.sh"
+# Spec 031: read-only probes of the operator permissions in the compartment.
+run_check 'OCI access' bash "$script_directory/check_oci_access.sh"
 check_skills
 if [[ -n "$manifest" ]]; then
   run_check 'Agent manifest' "$python" "$script_directory/new_agent.py" check-manifest \

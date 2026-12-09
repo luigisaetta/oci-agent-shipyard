@@ -179,6 +179,16 @@ Notes:
 The statements cover exactly the OCI operations that the scripts run. Build
 needs no OCI permission.
 
+**Check them as an operator.** After the administrator's setup, run
+`scripts/check_oci_access.sh` (`scripts/check_oci_access.ps1` on Windows)
+from the tool home; the setup check runs it too, as its **OCI access** line
+([Spec 031](../specs/031-oci-access-check.md)). It sends one read-only list
+request for the compartment lookup, the OCIR repositories, the Hosted
+Applications and the work requests, and names the statement of each request
+that is not authorized. A list request proves only the permission to list,
+not the permission to create; hosted deployments, managed storage and the
+runtime permissions are not checked.
+
 | Skill | OCI operations used by the scripts | Statement | Status |
 | --- | --- | --- | --- |
 | Push, deploy | `iam region list` (OCIR endpoint) | `allow group <operator-group> to inspect tenancies in tenancy` | Assumption |

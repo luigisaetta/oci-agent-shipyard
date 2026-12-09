@@ -62,6 +62,8 @@ Write-Output 'OCI agent setup check'
 Test-Result 'Tenancy file (.env)' (Invoke-Python @((Join-Path $PSScriptRoot 'new_agent.py'), 'check-env'))
 Test-Result 'Docker build environment' (Invoke-Script 'check_build_env.ps1' @())
 Test-Result 'OCI CLI and region' (Invoke-Script 'resolve_ocir_registry.ps1' @())
+# Spec 031: read-only probes of the operator permissions in the compartment.
+Test-Result 'OCI access' (Invoke-Script 'check_oci_access.ps1' @())
 
 if (-not (Test-Path -LiteralPath $SkillsTarget -PathType Container)) {
   Write-Fail 'Skills installed' "Not installed: $SkillsTarget does not exist. Run scripts/install_skills.ps1 -Target $SkillsTarget."

@@ -17,7 +17,8 @@ step by step.
 | You | Optional: a Generative AI API key, for agents that call an LLM with a key | Per user | [Agents that call an LLM](#agents-that-call-an-llm) |
 
 Your first release can start only when both columns are complete: without
-the policies, the build and the push work, but the deploy fails.
+the policies, the build and the push work, but the deploy fails. The setup
+check reports the missing operator permissions before you build.
 
 ## From your tenancy administrator
 
@@ -119,5 +120,7 @@ You are ready for [Getting started](getting-started.md) when:
 
 The setup check of the guides (`scripts/check_setup.sh`, or
 `scripts/check_setup.ps1` on Windows) then confirms the workstation, the
-tool's settings, the OCI CLI and the skills. It does not check the IAM
-policies: the first release does.
+tool's settings, the OCI CLI, your operator permissions in the compartment
+and the skills. It cannot check the runtime permissions of Hosted
+Applications (the runtime dynamic group and the LLM policies): the first
+release does.
