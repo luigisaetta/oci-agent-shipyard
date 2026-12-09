@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-09
+
+Start without surprises: a prerequisites page, an OCI access check in the
+setup check, and skills with metadata and troubleshooting. See the
+[release notes](docs/releases/v0.9.0.md).
+
 * 2026-12-09: Add a read-only OCI access check (Spec 031):
   `scripts/check_oci_access.sh` and its PowerShell twin resolve the
   compartment and send one list request for the OCIR repositories, the

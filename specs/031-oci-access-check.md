@@ -1,7 +1,7 @@
 # Spec 031: read-only OCI access check in the setup check
 
 Status: implemented; offline checks passed; live check as a tenancy
-administrator; acceptance criterion 6 pending (see the verification record).
+administrator; operator test reported passed (2026-12-09).
 Date: 2026-12-09.
 Implements the operator part of TODO item 10 ("IAM pre-flight check"), with
 read-only probes instead of reading policy text. The IAM statements come from
@@ -140,7 +140,8 @@ The parity test keeps the two scripts' options aligned.
 4. The setup check counts five checks and shows the new line.
 5. The documentation states what the check does not cover.
 6. Live, with an operator that lacks one statement, the probe of that
-   statement reports `missing` (pending: TODO item 5).
+   statement reports `missing` (reported passed by the operator,
+   2026-12-09).
 
 ## Verification record
 
@@ -161,5 +162,10 @@ The parity test keeps the two scripts' options aligned.
 * The three list requests against a non-existent compartment OCID: exit 1,
   HTTP 404, with the codes of F5. Both are recognized as a missing
   permission.
-* Not verified: an operator that lacks one statement (acceptance
-  criterion 6, pending with TODO item 5).
+
+### 2026-12-09, live, operator-reported
+
+* The operator ran the check with a profile of a user that is not a tenancy
+  administrator, with the documented statements and with one statement
+  removed, and reported the test passed (acceptance criterion 6). The
+  details of the run were not recorded here.

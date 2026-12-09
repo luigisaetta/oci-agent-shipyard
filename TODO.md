@@ -95,7 +95,7 @@ The tested OCI CLI and SDK versions are declared in each release's notes
   hand or driven by Codex, for what only Windows can show: paths, the OCI CLI
   permission hooks, Docker Desktop or Podman, the symbolic links of the skill
   installer, and encodings. Record the result in Spec 007. Not done for
-  v0.8.0.
+  v0.8.0; reported passed for v0.9.0 (2026-12-09).
 
 ## 5. Live check of runtime environment variables
 
@@ -150,8 +150,8 @@ profile locally. It extends the design of `hello_world`, which already has
 
 **Partly done (2026-12-09).** [Spec 031](specs/031-oci-access-check.md) adds
 read-only probes of the operator permissions to the setup check, without
-reading policy text. Still open: the findings in the deploy plan, and the
-live confirmation with an operator that lacks a statement.
+reading policy text; the test with an operator that lacks a statement was
+reported passed. Still open: the findings in the deploy plan.
 
 A read-only `scripts/check_iam_prereqs.sh` (and PowerShell twin) whose
 findings appear in the deploy plan. It never creates policies.

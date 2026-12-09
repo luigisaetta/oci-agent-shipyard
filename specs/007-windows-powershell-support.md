@@ -337,3 +337,9 @@ permission-check diagnostics.
 * Still open: the pass on a real Windows workstation before a release tag
   (paths, OCI CLI permission hooks, Docker Desktop or Podman, symbolic links
   of the skill installer, encodings).
+
+### 2026-12-09, Windows workstation, before v0.9.0 (operator-reported)
+
+* The pre-release pass on a real Windows workstation (TODO item 3) was
+  reported passed by the operator. The details of the run were not recorded
+  here.
