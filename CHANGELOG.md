@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+* 2026-12-09: Add a [prerequisites](docs/prerequisites.md) page: what the
+  tenancy administrator provides, what the user prepares, the workstation
+  and network requirements, the Docker Desktop licence, `linux/amd64`
+  builds on Apple Silicon, the LLM authentication choice and the costs. The
+  README and the Getting started guides link it.
+
 * 2026-11-13: Add a concise skill-validation report covering NVIDIA
   SkillEvaluator results and Agent Skills reference-format validation.
 

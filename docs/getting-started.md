@@ -1,5 +1,9 @@
 # Getting started
 
+Before you start, check the [prerequisites](prerequisites.md): what your
+tenancy administrator provides, what you prepare, and the constraints of
+your organization.
+
 The setup guide has one version per operating system. Each is complete on its
 own:
 

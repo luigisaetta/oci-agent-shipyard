@@ -25,6 +25,10 @@ request that you type in Codex.
 
 ## Before you start: what you need and who provides it
 
+The [prerequisites](prerequisites.md) page has the complete list, with the
+constraints to check first, such as the Docker Desktop licence and, on
+Apple Silicon Macs, `linux/amd64` builds. In short:
+
 | Who | What | When |
 | --- | --- | --- |
 | **Your tenancy administrator** | The IAM policies for your compartment (and the compartment itself, if you do not create it). Send them [Setup for the administrator](iam-policies.md#setup-for-the-administrator). | Once, before step 9 |

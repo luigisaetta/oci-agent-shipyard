@@ -115,7 +115,11 @@ All cases and their exact names:
 
 ## Setup
 
-Follow the guide for your operating system, once per workstation:
+First check [what you need](docs/prerequisites.md): what your tenancy
+administrator provides, what you prepare, and the constraints that
+organizations often add, such as the Docker Desktop licence.
+
+Then follow the guide for your operating system, once per workstation:
 **[macOS and Linux](docs/getting-started-macos-linux.md)** (also Windows
 inside WSL2) or **[Windows](docs/getting-started-windows.md)** (PowerShell 7).
 Each takes you, with commands to copy, from an empty workstation to your first
@@ -201,6 +205,7 @@ release. Every field, with complete examples for both access modes, is in the
 
 | Read | To |
 | --- | --- |
+| [Prerequisites](docs/prerequisites.md) | Check what you need, and who provides it, before the setup. |
 | Getting started for [macOS and Linux](docs/getting-started-macos-linux.md) or [Windows](docs/getting-started-windows.md) | Prepare a workstation step by step and create your first agent. |
 | [Quickstart](docs/quickstart.md) | Publish, update, and roll back an agent with plain-language requests. |
 | [Step-by-step guide](docs/using-oci-agent-skills.md) | Understand each step, its inputs, and its outputs. |
