@@ -381,6 +381,30 @@ Release version 0.1.0 of this agent on OCI Hosted Applications.
 For new versions, rollback, and checks, continue with the
 [Quickstart](quickstart.md).
 
+### Or start from the ready-made example
+
+Instead of describing the agent, you can start from the
+[ask-llm example](../examples/ask-llm/README.md): an agent with `POST /ask`
+that answers a question with one LLM call, through OCI Generative AI (the
+default) or the OpenAI API. Every user who starts from it gets the same agent.
+Copy its specification into a new folder; use a name that is unique in the
+compartment, for example with your initials as a prefix:
+
+```bash
+~/Progetti/oci-agent-shipyard/scripts/new_from_example.sh --target ~/Progetti/ls-ask-llm
+```
+
+Add `--provider openai` to use the OpenAI API. The script says whether the
+key the agent needs (`GENAI_API_KEY` or `OPENAI_API_KEY`) is in the tool's
+`.env`. Open the new folder in a **new** Codex session and ask:
+
+```text
+Create the agent from agent-spec.md
+```
+
+Then release it as above. When you no longer need it, ask Codex to remove the
+agent (the `oci-agent-teardown` skill).
+
 ## 11. Show the agent with a demo page (optional)
 
 A local web page lets you show the agent to its users or to management, in

@@ -10,6 +10,7 @@ description: Create a new AI agent for OCI Generative AI Hosted Applications (Ho
 
 Contract and verification: [Spec 011](../../specs/011-skill-oci-agent-new.md),
 amended by [Spec 017](../../specs/017-oci-agent-new-llm-agents-supported.md),
+[Spec 032](../../specs/032-example-agent-and-llm-provider.md),
 [Spec 024](../../specs/024-asynchronous-agents.md), and
 [Spec 027](../../specs/027-agents-with-a-database.md).
 
@@ -168,7 +169,9 @@ code from the approved specification only, applying the code-quality rules
 
 ## Requests outside the supported shape
 
-Calls to OCI Generative AI are part of the supported shape: follow the
+LLM calls are part of the supported shape, with the provider `oci` (OCI
+Generative AI, the default) or `openai` (the OpenAI API), both through the
+Responses API: follow the
 [agent guidelines](references/agent-guidelines.md) (B1, B2, Q1–Q4, Q6, Q7)
 without asking whether to proceed. So is the **asynchronous** shape of
 guideline B8 (a POST that starts a job, a GET that reads its status), for
@@ -336,9 +339,11 @@ List these four items in order:
 
 1. Files created, any `.gitignore` kept, and parts implemented outside the
    supported shape, if any; state that those additions are outside its tests
-   and acceptance criteria. For an agent that calls OCI Generative AI, add:
-   in `api_key` mode, put `GENAI_API_KEY` in the tool's `.env` (or export it)
-   before the build; in `resource_principal` mode, the Generative AI project
+   and acceptance criteria. For an agent with the `openai` provider, add: put
+   `OPENAI_API_KEY` in the tool's `.env` (or export it) before the build, and
+   the requests go to OpenAI, outside OCI. For an agent that calls OCI
+   Generative AI, add: in `api_key` mode, put `GENAI_API_KEY` in the tool's
+   `.env` (or export it) before the build; in `resource_principal` mode, the Generative AI project
    and the runtime policies of [IAM policies](../../docs/iam-policies.md) must
    exist before the deploy, and LLM calls answer 502 in the local
    verification, as expected. For an agent with a database: the local

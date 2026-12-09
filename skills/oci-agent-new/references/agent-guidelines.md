@@ -17,10 +17,18 @@ releases. They support a spec-driven workflow:
 same region. Write both regions explicitly in the Deployment section, for
 example "Deployment region: eu-frankfurt-1 (tool `.env`); LLM region:
 eu-frankfurt-1 (default)". A different LLM region must be a deliberate choice
-in the specification.
+in the specification. With the `openai` provider (B2) there is no LLM region:
+write "LLM region: not applicable (OpenAI)".
 *Why:* a deployment in one region calling an LLM in another caused confusion.
 
-**B2. Runtime variables.** Use `GENAI_MODEL`, `GENAI_REGION` (literal `value`
+**B2. LLM provider and runtime variables.** The specification names the LLM
+provider ([Spec 032](../../../specs/032-example-agent-and-llm-provider.md)):
+`oci` (default) or `openai`. Both are called through the Responses API of the
+`openai` Python library (Q1). Without a provider in the request or the
+specification, write `LLM provider: oci (default)`. The code and the manifest
+contain only the provider of the specification; there is no runtime switch.
+
+With the `oci` provider, use `GENAI_MODEL`, `GENAI_REGION` (literal `value`
 in the manifest), and `GENAI_AUTH_MODE`:
 
 * `api_key` (default): `GENAI_API_KEY` with `from_env`. The developer keeps the
@@ -33,6 +41,13 @@ in the manifest), and `GENAI_AUTH_MODE`:
   `docs/iam-policies.md` in the tool checkout.
 
 `GENAI_PROJECT_ID` is recommended in `api_key` mode too, and passed when set.
+With the `openai` provider, use `OPENAI_MODEL` (literal `value`) and
+`OPENAI_API_KEY` with `from_env`, kept in the tool's `.env` or exported like
+`GENAI_API_KEY`. There is no region, project, or Resource Principal. Write in
+the Deployment section that the requests are sent to OpenAI, outside OCI, and
+that the developer must check that this is allowed for the data and by the
+organization's policy.
+
 Never name an agent variable like a tool tenancy key (`OCI_REGION`,
 `OCI_COMPARTMENT_NAME`, `OCIR_*`).
 *Why:* the tool exports its own `OCI_REGION`; `from_env: OCI_REGION` silently
@@ -139,9 +154,12 @@ the demo need a way to see what was saved.
 
 ## Code-quality rules (into the code)
 
-**Q1. LLM calls.** Use the OCI OpenAI-compatible endpoint
-`https://inference.generativeai.<region>.oci.oraclecloud.com/openai/v1` with
-the Responses API, and structured output with a Pydantic schema:
+**Q1. LLM calls.** Use the Responses API of the `openai` library, and
+structured output with a Pydantic schema. With the `oci` provider (B2) the
+client targets the OCI OpenAI-compatible endpoint
+`https://inference.generativeai.<region>.oci.oraclecloud.com/openai/v1`; with
+the `openai` provider it uses the library's default endpoint. The call is the
+same for both:
 
 ```python
 result = client.responses.parse(
@@ -150,9 +168,9 @@ result = client.responses.parse(
 )
 ```
 
-Never parse JSON out of free text. Create the client with one function for
-both authentication modes (`oci-genai-auth` and `httpx` in `requirements.txt`
-for Resource Principal):
+Never parse JSON out of free text. For the `oci` provider, create the client
+with one function for both authentication modes (`oci-genai-auth` and `httpx`
+in `requirements.txt` for Resource Principal):
 
 ```python
 import httpx
@@ -172,7 +190,20 @@ def make_client(region: str, mode: str, project: str, api_key: str = "") -> Open
                   timeout=20.0, max_retries=0)
 ```
 
-*Why:* verified live with Resource Principal on 2026-10-06 (Spec 016).
+For the `openai` provider, the client needs only the key:
+
+```python
+from openai import OpenAI
+
+
+def make_client(api_key: str) -> OpenAI:
+    """Create the OpenAI client."""
+    return OpenAI(api_key=api_key, timeout=20.0, max_retries=0)
+```
+
+Write only the function of the provider in the specification.
+*Why:* the `oci` client was verified live with Resource Principal on
+2026-10-06 (Spec 016).
 
 **Q2. Timeouts.** Create the LLM client with an explicit timeout (for example
 20 to 30 seconds) and at most one retry, so that one request stays well below

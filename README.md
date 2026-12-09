@@ -214,6 +214,7 @@ release. Every field, with complete examples for both access modes, is in the
 | [Logging in to OCIR](docs/ocir-login.md) | Build the registry username, generate the auth token, and log in. |
 | [Protecting an agent with JWT tokens](docs/idcs-confidential-application.md) | Create the identity-domain confidential application for the `public-idcs` profile, test a token, and fill in `agent.yaml`. |
 | [hello_world demo](demos/hello_world/README.md) | Run the reference FastAPI/LangGraph agent. |
+| [ask-llm example](examples/ask-llm/README.md) | Start a first LLM agent (OCI Generative AI or OpenAI) from a ready-made specification. |
 | [Specifications](specs/) | See design decisions, acceptance criteria, and verification records. |
 
 <details>
@@ -224,6 +225,7 @@ release. Every field, with complete examples for both access modes, is in the
 | `skills/` | Codex skills for the lifecycle steps. |
 | `scripts/` | Lifecycle automation, as Bash and PowerShell twins, and shared Python modules. |
 | `demos/` | Runnable agent examples. |
+| `examples/` | Ready-made specifications for `oci-agent-new`. |
 | `docs/` | Operator guides and platform documentation. |
 | `notes/` | Architectural and environment notes. |
 | `specs/` | Specifications, acceptance criteria, and verification records. |

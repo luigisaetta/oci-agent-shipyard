@@ -54,9 +54,10 @@ Only for agents that keep data between requests (guideline B9):
 
 ## Configuration
 
-* LLM authentication: `api_key` (default, `GENAI_API_KEY` with `from_env`) or
-  `resource_principal` (no secret; needs `GENAI_PROJECT_ID` and the runtime
-  IAM policies).
+* LLM provider: `oci` (default) or `openai` (guideline B2).
+* LLM authentication: with `oci`, `api_key` (default, `GENAI_API_KEY` with
+  `from_env`) or `resource_principal` (no secret; needs `GENAI_PROJECT_ID` and
+  the runtime IAM policies); with `openai`, `OPENAI_API_KEY` with `from_env`.
 * Runtime variables: name, source (`value` or `from_env`), and whether it is a
   secret.
 

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+* 2026-12-09: Add a choice of LLM provider and a ready-made example
+  (Spec 032). Agents of `oci-agent-new` call either OCI Generative AI
+  (`oci`, the default) or the OpenAI API (`openai`), both through the
+  Responses API of the `openai` library; the `openai` provider uses
+  `OPENAI_MODEL` and `OPENAI_API_KEY` from the tool's `.env`. The
+  [ask-llm example](examples/ask-llm/README.md) is a complete specification
+  of an agent with one LLM call, and `scripts/new_from_example.sh` (with its
+  PowerShell twin) copies it into a new agent folder with the agent name, the
+  demo customer name and the provider filled in.
+
 ## 0.9.0 - 2026-12-09
 
 Start without surprises: a prerequisites page, an OCI access check in the
